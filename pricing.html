@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Sayful. Flat, fair, unlimited proposals.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Billing toggle */
+.billing-toggle {
+  display: inline-flex; background: var(--paper);
+  border-radius: 100px; padding: 4px; margin: 0 auto 56px;
+  border: 1px solid var(--line-soft);
+}
+.toggle-option {
+  padding: 10px 24px; border-radius: 100px; font-size: 14px;
+  font-weight: 500; color: var(--slate); cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.toggle-option.active { background: white; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.toggle-option .save-tag {
+  font-size: 11px; background: var(--purple-light);
+  color: var(--purple); padding: 2px 8px; border-radius: 100px;
+  font-weight: 500;
+}
+
+/* Pricing grid */
+.pricing-wrap {
+  text-align: center; padding: 0 0 60px;
+}
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  max-width: 1080px; margin: 0 auto; text-align: left;
+}
+.price-card {
+  background: white; border: 1px solid var(--line);
+  border-radius: 16px; padding: 36px 32px; position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.price-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(44, 44, 42, 0.05); }
+.price-card.featured {
+  border: 2px solid var(--purple);
+  box-shadow: 0 12px 40px rgba(83, 74, 183, 0.12);
+}
+.price-badge {
+  position: absolute; top: -12px; left: 32px;
+  background: var(--purple); color: white;
+  font-size: 11px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 100px;
+}
+.price-name { font-size: 15px; font-weight: 500; color: var(--slate); margin-bottom: 6px; }
+.price-desc { font-size: 13px; color: var(--mute); margin-bottom: 24px; }
+.price-amount { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
+.price-num { font-size: 48px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.price-period { font-size: 15px; color: var(--slate); }
+.price-fine { font-size: 12px; color: var(--mute); margin-bottom: 28px; min-height: 18px; }
+.price-cta {
+  display: block; width: 100%; text-align: center;
+  padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 500;
+  transition: background 0.2s, transform 0.15s; margin-bottom: 28px;
+}
+.price-cta.primary { background: var(--purple); color: white; }
+.price-cta.primary:hover { background: var(--purple-deep); transform: translateY(-1px); }
+.price-cta.secondary { background: var(--ink); color: white; }
+.price-cta.secondary:hover { background: var(--purple); }
+.price-cta.tertiary { background: white; color: var(--ink); border: 1px solid var(--line); }
+.price-cta.tertiary:hover { background: var(--paper); }
+.price-features { list-style: none; }
+.price-features li {
+  font-size: 14px; color: var(--ink); padding: 8px 0;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.price-features .check { color: var(--purple); margin-top: 2px; flex-shrink: 0; }
+.price-features .muted { color: var(--mute); }
+.price-features .muted .check { color: var(--mute); }
+
+/* Competitor comparison table */
+.comparison-table-wrap { overflow-x: auto; }
+.comparison-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  background: white; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--line-soft);
+}
+.comparison-table th, .comparison-table td {
+  padding: 18px 24px; text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+}
+.comparison-table th {
+  font-size: 13px; font-weight: 500; color: var(--slate);
+  background: var(--paper); letter-spacing: 0.3px;
+}
+.comparison-table th.us { background: var(--purple-light); color: var(--purple-deep); }
+.comparison-table td { font-size: 14px; }
+.comparison-table td.us { background: rgba(238, 237, 254, 0.4); font-weight: 500; }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table .feature-name { font-weight: 500; }
+.comparison-table .check-icon { color: var(--purple); }
+.comparison-table .x-icon { color: #E24B4A; }
+.comparison-table .tilde { color: var(--mute); }
+
+/* FAQ */
+.faq-list { max-width: 780px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--line-soft); padding: 24px 0;
+}
+.faq-item:first-child { padding-top: 0; }
+.faq-question {
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; font-size: 17px; font-weight: 500; color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.faq-question .faq-icon {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--paper); color: var(--slate);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background 0.2s, transform 0.2s;
+  font-size: 14px; font-weight: 400;
+}
+.faq-item.open .faq-icon {
+  background: var(--purple); color: white; transform: rotate(45deg);
+}
+.faq-answer {
+  font-size: 15px; line-height: 1.65; color: var(--slate);
+  max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-answer {
+  max-height: 300px; padding-top: 14px;
+}
+
+.guarantees {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  max-width: 1080px; margin: 0 auto;
+}
+.guarantee-card {
+  background: white; border: 1px solid var(--line-soft);
+  border-radius: 12px; padding: 28px; text-align: center;
+}
+.guarantee-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--purple-light); color: var(--purple);
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.guarantee-card h3 { font-size: 17px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.01em; }
+.guarantee-card p { font-size: 14px; line-height: 1.55; color: var(--slate); }
+
+@media (max-width: 960px) {
+  .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+  .guarantees { grid-template-columns: 1fr; }
+  .comparison-table th, .comparison-table td { padding: 14px 16px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="sayful-home-v3.html" class="nav-logo">
+        <span class="nav-logo-mark">S</span>
+        <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="pricing.html" class="active">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#" class="nav-signin">Sign in</a></li>
+        <li><a href="#" class="nav-cta">Start free trial</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-inner center">
+        <div class="page-eyebrow">Pricing</div>
+        <h1 class="page-title"><span class="serif-italic">Flat.</span> Fair. <span class="serif-italic">Done.</span></h1>
+        <p class="page-lede">One price for everything. Unlimited proposals. No per-seat surcharges. No "contact sales" tier. No enterprise-y upsells.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-wrap">
+    <div class="container">
+
+      <div class="billing-toggle" role="tablist">
+        <div class="toggle-option" data-billing="monthly">Monthly</div>
+        <div class="toggle-option active" data-billing="annual">
+          Annual
+          <span class="save-tag">Save 17%</span>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <div class="price-name">Free</div>
+          <div class="price-desc">Try it, no strings</div>
+          <div class="price-amount">
+            <span class="price-num">$0</span>
+            <span class="price-period">/forever</span>
+          </div>
+          <div class="price-fine">2 proposals per month</div>
+          <a href="#" class="price-cta tertiary">Start free</a>
+          <ul class="price-features">
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Voice matching</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> PDF export</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Live tracking</li>
+            <li class="muted"><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Sayful branding on proposals</li>
+          </ul>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-badge">Most popular</div>
+          <div class="price-name">Solo</div>
+          <div class="price-desc">For freelancers & consultants</div>
+          <div class="price-amount">
+            <span class="price-num" data-price-monthly="$29" data-price-annual="$24">$24</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="price-fine" data-fine-monthly="Billed monthly — $29/mo" data-fine-annual="Billed annually — $290/yr">Billed annually — $290/yr</div>
+          <a href="#" class="price-cta primary">Start 14-day trial</a>
+          <ul class="price-features">
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <strong style="font-weight:500;">Unlimited</strong> proposals</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Voice matching + training</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> PDF, Word, share link</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> E-signature included</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Smart nudges & follow-ups</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Your branding, your domain</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <div class="price-name">Team</div>
+          <div class="price-desc">For small agencies</div>
+          <div class="price-amount">
+            <span class="price-num" data-price-monthly="$59" data-price-annual="$49">$49</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="price-fine" data-fine-monthly="Up to 5 users — flat" data-fine-annual="Up to 5 users — billed $590/yr">Up to 5 users — billed $590/yr</div>
+          <a href="#" class="price-cta secondary">Start 14-day trial</a>
+          <ul class="price-features">
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Solo</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 5 users</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Shared voice library</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Team templates</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Admin controls & roles</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Priority support</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Guarantees</div>
+        <h2 class="section-title">No tricks. <span class="serif-italic">Ever.</span></h2>
+      </div>
+
+      <div class="guarantees">
+        <div class="guarantee-card">
+          <div class="guarantee-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>
+          </div>
+          <h3>Cancel anytime</h3>
+          <p>One click to cancel from your account. No retention calls, no "contact us" emails.</p>
+        </div>
+        <div class="guarantee-card">
+          <div class="guarantee-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>14-day free trial</h3>
+          <p>Full access to everything. No credit card required to start. Zero risk to try.</p>
+        </div>
+        <div class="guarantee-card">
+          <div class="guarantee-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm10-10V7a4 4 0 0 0-8 0v4h8z"/></svg>
+          </div>
+          <h3>Your writing stays yours</h3>
+          <p>Voice samples never used for training. Your data is private. Export anytime you want.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Versus the competition</div>
+        <h2 class="section-title">Compare us <span class="serif-italic">honestly.</span></h2>
+        <p class="section-sub">We don't charge per seat. We don't lock exports behind higher tiers. We don't have an "enterprise" gotcha.</p>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">Feature</th>
+              <th class="us">Sayful</th>
+              <th>Proposify</th>
+              <th>PandaDoc</th>
+              <th>Better Proposals</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-name">Starting price</td>
+              <td class="us"><strong>$29/mo flat</strong></td>
+              <td>$41/user/mo</td>
+              <td>$35/seat/mo</td>
+              <td>$19/user/mo</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Price for team of 5</td>
+              <td class="us"><strong>$59/mo</strong></td>
+              <td>$205/mo</td>
+              <td>$175/mo</td>
+              <td>$95/mo</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Voice matching (learns your writing)</td>
+              <td class="us"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="x-icon"><path d="M18 6L6 18M6 6l12 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="x-icon"><path d="M18 6L6 18M6 6l12 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="x-icon"><path d="M18 6L6 18M6 6l12 12"/></svg></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Unlimited proposals</td>
+              <td class="us"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><span class="tilde">Paid tier only</span></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Word doc export (for redlines)</td>
+              <td class="us"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><span class="tilde">Higher tiers</span></td>
+              <td><span class="tilde">Paid add-on</span></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="x-icon"><path d="M18 6L6 18M6 6l12 12"/></svg></td>
+            </tr>
+            <tr>
+              <td class="feature-name">E-signature included</td>
+              <td class="us"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Smart follow-up drafts</td>
+              <td class="us"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="x-icon"><path d="M18 6L6 18M6 6l12 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="x-icon"><path d="M18 6L6 18M6 6l12 12"/></svg></td>
+              <td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="x-icon"><path d="M18 6L6 18M6 6l12 12"/></svg></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="text-align: center; font-size: 12px; color: var(--mute); margin-top: 16px;">Pricing data as of April 2026, based on publicly listed plans.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Common questions</div>
+        <h2 class="section-title">Questions <span class="serif-italic">people actually ask.</span></h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What does "unlimited proposals" really mean?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">Exactly that. Send as many as you want. There's no soft cap, no "fair use" clause, and no surprise throttling. Paying customers regularly send 20+ proposals per month and we don't bat an eye.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do I need to cancel before the trial ends?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">Only if you don't want to be charged. We don't require a credit card to start your trial, so if you do nothing, you just keep your free tier. If you added payment info, you'll be billed on day 15 unless you cancel.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What happens if I have more than 5 teammates?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">Email us. For teams of 6–20 we'll set up a custom plan that still charges less than per-seat pricing. We don't have a formal "Enterprise" tier because we don't want one — just a fair price for a slightly bigger team.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Will my writing samples be used to train AI models?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">No. Your voice samples are used only to personalize your account's output. We don't feed them into model training, and we don't share them with third parties. You can delete your samples (and all generated proposals) at any time.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I use my own domain for shared proposal links?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">Yes, on Solo and Team plans. Point a subdomain (like <code>proposals.yourdomain.com</code>) to Sayful, and shared links will use that URL instead of sayful.ai. Takes about 5 minutes to set up.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if I need to downgrade from Team to Solo?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">Easy. Downgrade anytime from your billing settings. We'll prorate the difference as credit toward future months. Your team members' accounts convert to free tier — their work is preserved.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do you offer refunds?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">If you're unhappy within the first 30 days of a paid plan, email us and we'll refund you. No forms, no survey, no guilt trip. After 30 days, we'll happily credit partial unused time but can't refund the full charge.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-label">No reason to wait</div>
+        <h2 class="cta-headline">Start your trial <span class="serif-italic">in two minutes.</span></h2>
+        <p class="cta-sub">14-day free trial. No credit card. Full access to everything.</p>
+        <div class="cta-actions">
+          <a href="#" class="cta-btn-primary">
+            Start free trial
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="contact.html" class="cta-btn-secondary">Talk to us</a>
+        </div>
+        <p class="cta-fine">Already have an account? <a href="#">Sign in</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="sayful-home-v3.html" class="nav-logo">
+          <span class="nav-logo-mark">S</span>
+          <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+        </a>
+        <p>The AI proposal tool that actually sounds like you. Built for freelancers, consultants, and small agencies who refuse to sound like every other AI tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Sayful. Made for people who care how they sound.</div>
+      <div>sayful.ai</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Billing toggle
+  const toggleOpts = document.querySelectorAll('.toggle-option');
+  const priceNums = document.querySelectorAll('[data-price-monthly]');
+  const fines = document.querySelectorAll('[data-fine-monthly]');
+  toggleOpts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      toggleOpts.forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      const billing = opt.dataset.billing;
+      priceNums.forEach(el => {
+        el.textContent = billing === 'monthly' ? el.dataset.priceMonthly : el.dataset.priceAnnual;
+      });
+      fines.forEach(el => {
+        el.textContent = billing === 'monthly' ? el.dataset.fineMonthly : el.dataset.fineAnnual;
+      });
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-question').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>

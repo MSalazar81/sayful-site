@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Sayful works — Voice matching, done right.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* HOW-IT-WORKS specific */
+.big-step {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px;
+  align-items: center; padding: 100px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.big-step:last-child { border-bottom: none; }
+.big-step.reverse { grid-template-columns: 1.2fr 1fr; }
+.big-step.reverse .big-step-content { order: 2; }
+.big-step.reverse .big-step-visual { order: 1; }
+
+.big-step-num {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: Georgia, serif; font-style: italic; font-size: 14px;
+  color: var(--purple); font-weight: 500; letter-spacing: 0.5px; margin-bottom: 20px;
+}
+.big-step-num::before {
+  content: ''; width: 20px; height: 1px; background: var(--purple);
+}
+.big-step h2 {
+  font-size: clamp(32px, 4vw, 48px); font-weight: 500;
+  line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 20px;
+  color: var(--ink);
+}
+.big-step h2 .serif-italic { color: var(--purple); }
+.big-step p {
+  font-size: 17px; line-height: 1.6; color: var(--slate);
+  max-width: 480px; margin-bottom: 16px;
+}
+.big-step ul {
+  list-style: none; margin-top: 20px;
+}
+.big-step ul li {
+  font-size: 15px; line-height: 1.6; color: var(--ink);
+  padding: 6px 0; display: flex; align-items: flex-start; gap: 10px;
+}
+.big-step ul li .check {
+  color: var(--purple); margin-top: 4px; flex-shrink: 0;
+}
+
+/* Visual mockups for each step */
+.mock-frame {
+  background: white; border: 1px solid var(--line-soft);
+  border-radius: 14px; padding: 20px; box-shadow: 0 20px 50px -20px rgba(44, 44, 42, 0.1);
+  transition: transform 0.3s;
+}
+.mock-frame:hover { transform: translateY(-4px); }
+
+.mock-title-bar {
+  display: flex; align-items: center; gap: 6px;
+  padding-bottom: 14px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+.mock-dot.red { background: #FF5F57; }
+.mock-dot.yellow { background: #FEBC2E; }
+.mock-dot.green { background: #28C840; }
+.mock-url {
+  flex: 1; text-align: center; font-size: 11px; color: var(--mute);
+  background: var(--paper); padding: 4px 12px; border-radius: 6px;
+  margin-left: 8px;
+}
+
+/* Step 1: Voice Training */
+.voice-upload {
+  border: 2px dashed var(--line); border-radius: 10px;
+  padding: 28px; text-align: center; margin-bottom: 16px;
+  background: var(--paper);
+}
+.voice-upload .upload-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--purple-light); color: var(--purple);
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+.voice-upload .upload-text { font-size: 13px; color: var(--slate); font-weight: 500; }
+.voice-chips-wrap { margin-bottom: 16px; }
+.voice-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: white; padding: 6px 12px; border-radius: 100px;
+  font-size: 12px; color: var(--purple-deep); font-weight: 500;
+  margin: 2px 4px 2px 0; border: 1px solid rgba(83, 74, 183, 0.2);
+}
+.voice-chip .check-small { color: var(--green); font-size: 11px; }
+.voice-profile {
+  background: var(--purple-light); border-radius: 10px; padding: 14px;
+}
+.voice-profile-title {
+  font-size: 11px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--purple-deep); margin-bottom: 8px;
+}
+.voice-profile p { font-size: 13px; color: var(--purple-deep); margin: 0; max-width: none; }
+
+/* Step 2: Brief */
+.brief-field { margin-bottom: 14px; }
+.brief-label {
+  font-size: 11px; font-weight: 500; color: var(--mute);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px;
+}
+.brief-input {
+  padding: 10px 14px; border: 1px solid var(--line);
+  border-radius: 8px; font-size: 13px;
+  background: white; color: var(--ink);
+}
+.brief-input.textarea {
+  min-height: 80px; line-height: 1.5;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-light);
+}
+.brief-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.brief-btn {
+  margin-top: 8px; padding: 10px 20px; background: var(--purple); color: white;
+  border-radius: 8px; font-size: 13px; font-weight: 500; text-align: center;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+
+/* Step 3: Generated proposal */
+.proposal-preview {
+  background: white; border-radius: 10px; padding: 0; overflow: hidden;
+}
+.proposal-header {
+  padding: 14px 18px; background: var(--purple-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.proposal-client {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--purple-deep);
+}
+.proposal-avatar {
+  width: 22px; height: 22px; border-radius: 5px; background: var(--purple);
+  color: white; font-size: 11px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+}
+.proposal-score {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--green-light); color: var(--green);
+  padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 500;
+}
+.proposal-body { padding: 18px; }
+.proposal-subtitle {
+  font-size: 10px; color: var(--mute); text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 4px;
+}
+.proposal-h1 {
+  font-size: 20px; font-weight: 500; margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.proposal-h1 .serif-italic { color: var(--purple); }
+.proposal-text {
+  font-size: 12px; line-height: 1.6; color: var(--slate);
+  margin-bottom: 14px;
+}
+.proposal-meta {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; padding: 12px; background: var(--paper);
+  border-radius: 8px; margin-bottom: 14px;
+}
+.meta-item .meta-label {
+  font-size: 9px; color: var(--mute); text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 2px;
+}
+.meta-item .meta-value { font-size: 12px; font-weight: 500; }
+.export-row {
+  display: flex; gap: 6px; padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.export-chip {
+  font-size: 10px; padding: 4px 10px; background: white;
+  border: 1px solid var(--line); border-radius: 100px; color: var(--slate);
+  font-weight: 500;
+}
+
+/* Step 4: Tracking */
+.tracking-mock { padding: 4px; }
+.track-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.track-item:last-child { border-bottom: none; }
+.track-icon {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+}
+.track-icon.viewing { background: #FAEEDA; color: #854F0B; }
+.track-icon.signed { background: var(--green-light); color: var(--green); }
+.track-icon.cold { background: #FCEBEB; color: #A32D2D; }
+.track-text { flex: 1; font-size: 12px; }
+.track-text strong { font-weight: 500; display: block; margin-bottom: 2px; }
+.track-text span { color: var(--slate); font-size: 11px; }
+
+/* EVERYTHING INCLUDED grid */
+.included-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.included-item {
+  background: white; border: 1px solid var(--line-soft);
+  border-radius: 12px; padding: 24px;
+}
+.included-item .icon-wrap {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: var(--purple-light); color: var(--purple);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.included-item .icon-wrap svg { width: 18px; height: 18px; }
+.included-item h4 { font-size: 16px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.01em; }
+.included-item p { font-size: 14px; line-height: 1.55; color: var(--slate); }
+
+@media (max-width: 960px) {
+  .big-step, .big-step.reverse { grid-template-columns: 1fr; gap: 40px; padding: 60px 0; }
+  .big-step.reverse .big-step-content { order: 1; }
+  .big-step.reverse .big-step-visual { order: 2; }
+  .included-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="sayful-home-v3.html" class="nav-logo">
+        <span class="nav-logo-mark">S</span>
+        <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="how-it-works.html" class="active">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#" class="nav-signin">Sign in</a></li>
+        <li><a href="#" class="nav-cta">Start free trial</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-inner center">
+        <div class="page-eyebrow">How it works</div>
+        <h1 class="page-title">Messy notes in. <span class="serif-italic">Polished proposal out.</span></h1>
+        <p class="page-lede">No blank pages. No generic AI prose. No rewriting everything before you send. Here's how Sayful takes you from rough brief to signed proposal in under 20 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="big-step">
+        <div class="big-step-content">
+          <div class="big-step-num">Step 01 — Voice training</div>
+          <h2>Teach it <span class="serif-italic">how you write.</span></h2>
+          <p>Upload or paste 2–3 samples of your actual writing. Past proposals work best, but client emails, LinkedIn posts, or blog intros all work. Sayful extracts your voice patterns — tone, pacing, vocabulary, sentence structure — in about 30 seconds.</p>
+          <ul>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Upload PDFs, paste text, or connect Gmail</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Add more samples anytime to refine further</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Your samples stay private — never used for training</li>
+          </ul>
+        </div>
+        <div class="big-step-visual">
+          <div class="mock-frame">
+            <div class="mock-title-bar">
+              <span class="mock-dot red"></span><span class="mock-dot yellow"></span><span class="mock-dot green"></span>
+              <span class="mock-url">sayful.ai / voice-training</span>
+            </div>
+            <div class="voice-upload">
+              <div class="upload-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              </div>
+              <div class="upload-text">Drop files or paste text</div>
+            </div>
+            <div class="voice-chips-wrap">
+              <span class="voice-chip"><span class="check-small">✓</span> Kinfolk proposal.pdf</span>
+              <span class="voice-chip"><span class="check-small">✓</span> Welcome email draft</span>
+              <span class="voice-chip"><span class="check-small">✓</span> LinkedIn post · Nov</span>
+            </div>
+            <div class="voice-profile">
+              <div class="voice-profile-title">Your voice profile</div>
+              <p>Warm, conversational. Uses contractions. Short paragraphs. Occasional humor. Direct about pricing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="big-step reverse">
+        <div class="big-step-content">
+          <div class="big-step-num">Step 02 — The brief</div>
+          <h2>Dump your <span class="serif-italic">messy notes.</span></h2>
+          <p>No blank page to stare at. No forced form fields. Just type what you know about the project — even a few bullet points work. Sayful fills in the gaps and structures it into a proper proposal.</p>
+          <ul>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Works with messy, incomplete briefs</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Picks the right template for the project type</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Asks clarifying questions only when it actually needs to</li>
+          </ul>
+        </div>
+        <div class="big-step-visual">
+          <div class="mock-frame">
+            <div class="mock-title-bar">
+              <span class="mock-dot red"></span><span class="mock-dot yellow"></span><span class="mock-dot green"></span>
+              <span class="mock-url">sayful.ai / new-proposal</span>
+            </div>
+            <div class="brief-field">
+              <div class="brief-label">Client</div>
+              <div class="brief-input">Acme Co — Sarah Chen</div>
+            </div>
+            <div class="brief-field">
+              <div class="brief-label">Project brief</div>
+              <div class="brief-input textarea">full website redesign, wordpress, ~8 weeks, budget around 15k, they want it done by end of Q2. Sarah mentioned the current site feels "corporate and cold" - wants warmer/more human. include discovery phase.</div>
+            </div>
+            <div class="brief-row">
+              <div class="brief-field" style="margin-bottom: 0;">
+                <div class="brief-label">Budget</div>
+                <div class="brief-input">$15,000</div>
+              </div>
+              <div class="brief-field" style="margin-bottom: 0;">
+                <div class="brief-label">Timeline</div>
+                <div class="brief-input">8 weeks</div>
+              </div>
+            </div>
+            <div class="brief-btn">✦ Generate proposal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="big-step">
+        <div class="big-step-content">
+          <div class="big-step-num">Step 03 — The proposal</div>
+          <h2>Get a polished proposal <span class="serif-italic">in your voice.</span></h2>
+          <p>Fifteen seconds later, you have a structured, branded proposal — written the way you actually write. Every section includes a "voice match" score so you know the output is genuinely yours. Edit anything you want, or send it as-is.</p>
+          <ul>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Full proposal generated in ~15 seconds</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Real-time "voice match" score per section</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Export as PDF, Word doc, or trackable link</li>
+          </ul>
+        </div>
+        <div class="big-step-visual">
+          <div class="mock-frame">
+            <div class="mock-title-bar">
+              <span class="mock-dot red"></span><span class="mock-dot yellow"></span><span class="mock-dot green"></span>
+              <span class="mock-url">sayful.ai / acme-redesign</span>
+            </div>
+            <div class="proposal-preview">
+              <div class="proposal-header">
+                <div class="proposal-client">
+                  <div class="proposal-avatar">MR</div>
+                  <span>For Sarah · Acme Co</span>
+                </div>
+                <div class="proposal-score">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  94% you
+                </div>
+              </div>
+              <div class="proposal-body">
+                <div class="proposal-subtitle">ACME WEBSITE REDESIGN</div>
+                <div class="proposal-h1">Let's make it <span class="serif-italic">warmer.</span></div>
+                <div class="proposal-text">"Hey Sarah — thanks for the call Tuesday. I've been noodling on that 'corporate and cold' thing you mentioned, and here's where I'd start..."</div>
+                <div class="proposal-meta">
+                  <div class="meta-item"><div class="meta-label">Budget</div><div class="meta-value">$15,000</div></div>
+                  <div class="meta-item"><div class="meta-label">Timeline</div><div class="meta-value">8 weeks</div></div>
+                  <div class="meta-item"><div class="meta-label">Start</div><div class="meta-value">May 6</div></div>
+                </div>
+                <div class="export-row">
+                  <span class="export-chip">PDF</span>
+                  <span class="export-chip">Word</span>
+                  <span class="export-chip">Share link</span>
+                  <span class="export-chip">Email</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="big-step reverse">
+        <div class="big-step-content">
+          <div class="big-step-num">Step 04 — Track & close</div>
+          <h2>Know what's happening <span class="serif-italic">after you send.</span></h2>
+          <p>See when your client opens the proposal, which sections they spend time on, and when they go cold. Sayful spots stale proposals and drafts warm follow-ups in your voice so you don't have to chase.</p>
+          <ul>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Real-time read receipts and section-level engagement</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automatic nudge drafts for cold proposals</li>
+            <li><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> E-signature built in — no plugins needed</li>
+          </ul>
+        </div>
+        <div class="big-step-visual">
+          <div class="mock-frame">
+            <div class="mock-title-bar">
+              <span class="mock-dot red"></span><span class="mock-dot yellow"></span><span class="mock-dot green"></span>
+              <span class="mock-url">sayful.ai / dashboard</span>
+            </div>
+            <div style="font-size: 13px; font-weight: 500; margin-bottom: 10px;">Here's what's happening</div>
+            <div class="tracking-mock">
+              <div class="track-item">
+                <div class="track-icon viewing">👀</div>
+                <div class="track-text">
+                  <strong>Sarah is reading right now</strong>
+                  <span>On the pricing page · 3rd time today</span>
+                </div>
+              </div>
+              <div class="track-item">
+                <div class="track-icon signed">✓</div>
+                <div class="track-text">
+                  <strong>James signed the Brightpath deal</strong>
+                  <span>$4,200 · Want me to send welcome email?</span>
+                </div>
+              </div>
+              <div class="track-item">
+                <div class="track-icon cold">🥶</div>
+                <div class="track-text">
+                  <strong>Hollow Coffee is going cold</strong>
+                  <span>Sent 8d ago · I'll draft a nudge?</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Everything included</div>
+        <h2 class="section-title">No add-ons. <span class="serif-italic">No gotchas.</span></h2>
+        <p class="section-sub">Every feature below is on every paid plan. We don't upsell you on "enterprise tiers" or charge extra for basic functionality.</p>
+      </div>
+
+      <div class="included-grid">
+        <div class="included-item">
+          <div class="icon-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h4>Voice matching engine</h4>
+          <p>Real-time score and tag chips show exactly what's matching your voice and what isn't.</p>
+        </div>
+        <div class="included-item">
+          <div class="icon-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM14 2v6h6"/></svg></div>
+          <h4>Template library</h4>
+          <p>Starting points for web design, consulting, coaching, creative, and dev projects — all rewritten in your voice.</p>
+        </div>
+        <div class="included-item">
+          <div class="icon-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
+          <h4>PDF, Word & link exports</h4>
+          <p>All three, every time. No "upgrade to unlock PDF" nonsense. Branded with your colors and logo.</p>
+        </div>
+        <div class="included-item">
+          <div class="icon-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div>
+          <h4>E-signature</h4>
+          <p>Legally-binding e-signature built in. No DocuSign, no plugins, no extra subscription.</p>
+        </div>
+        <div class="included-item">
+          <div class="icon-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h4>Live tracking</h4>
+          <p>See opens, time-on-section, and which parts made them pause. All in a clean dashboard.</p>
+        </div>
+        <div class="included-item">
+          <div class="icon-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h4>Smart nudges</h4>
+          <p>Sayful drafts follow-ups when proposals go cold — in your voice, not a generic template.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-label">Try it today</div>
+        <h2 class="cta-headline">See it work <span class="serif-italic">with your own writing.</span></h2>
+        <p class="cta-sub">14-day free trial. No credit card required. Full access to everything.</p>
+        <div class="cta-actions">
+          <a href="#" class="cta-btn-primary">
+            Start free trial
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="pricing.html" class="cta-btn-secondary">See pricing</a>
+        </div>
+        <p class="cta-fine">Already have an account? <a href="#">Sign in</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="sayful-home-v3.html" class="nav-logo">
+          <span class="nav-logo-mark">S</span>
+          <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+        </a>
+        <p>The AI proposal tool that actually sounds like you. Built for freelancers, consultants, and small agencies who refuse to sound like every other AI tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Sayful. Made for people who care how they sound.</div>
+      <div>sayful.ai</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+</script>
+
+</body>
+</html>

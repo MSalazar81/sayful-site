@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Sayful. Built for people who care how they sound.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.story {
+  max-width: 720px; margin: 0 auto;
+}
+.story p {
+  font-size: 18px; line-height: 1.7; color: var(--ink);
+  margin-bottom: 28px;
+}
+.story p.lede {
+  font-size: 22px; line-height: 1.55; color: var(--ink);
+  margin-bottom: 32px; font-weight: 400;
+}
+.story p .serif-italic { color: var(--purple); }
+.story p.pullquote {
+  font-family: Georgia, serif; font-style: italic;
+  font-size: 26px; line-height: 1.4; color: var(--purple);
+  padding: 28px 0 28px 32px; border-left: 3px solid var(--purple);
+  margin: 36px 0;
+}
+
+/* Values */
+.values {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.value-card {
+  background: white; border: 1px solid var(--line-soft);
+  border-radius: 14px; padding: 32px 28px;
+}
+.value-number {
+  font-family: Georgia, serif; font-style: italic;
+  font-size: 22px; color: var(--purple); margin-bottom: 16px;
+}
+.value-card h3 {
+  font-size: 20px; font-weight: 500; margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.value-card h3 .serif-italic { color: var(--purple); }
+.value-card p { font-size: 15px; line-height: 1.6; color: var(--slate); }
+
+/* What we are / are not */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.two-col-card {
+  background: white; border-radius: 14px; padding: 32px;
+  border: 1px solid var(--line-soft);
+}
+.two-col-card.positive { background: var(--purple-light); border-color: var(--purple-light); }
+.two-col-card.negative { background: var(--paper); }
+.two-col-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.two-col-card.positive .two-col-label { color: var(--purple); }
+.two-col-card.negative .two-col-label { color: var(--mute); }
+.two-col-list {
+  list-style: none;
+}
+.two-col-list li {
+  font-size: 15px; padding: 10px 0;
+  border-bottom: 1px solid rgba(44, 44, 42, 0.08);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.two-col-list li:last-child { border-bottom: none; }
+.two-col-card.positive .two-col-list li { color: var(--purple-deep); }
+.two-col-card.positive .mark { color: var(--purple); }
+.two-col-card.negative .mark { color: #E24B4A; }
+
+/* Team section */
+.team-intro {
+  max-width: 640px; text-align: center; margin: 0 auto 56px;
+}
+.founder-card {
+  background: white; border: 1px solid var(--line-soft);
+  border-radius: 20px; padding: 48px 40px; max-width: 780px;
+  margin: 0 auto; display: flex; gap: 40px; align-items: center;
+}
+.founder-photo {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-deep) 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-family: Georgia, serif; font-style: italic;
+  font-size: 46px; font-weight: 500; flex-shrink: 0;
+}
+.founder-content h3 {
+  font-size: 24px; font-weight: 500; margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.founder-role { font-size: 13px; color: var(--purple); margin-bottom: 14px; font-weight: 500; }
+.founder-content p { font-size: 15px; line-height: 1.6; color: var(--slate); }
+
+@media (max-width: 720px) {
+  .values { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .founder-card { flex-direction: column; text-align: center; padding: 32px 24px; gap: 24px; }
+  .story p.pullquote { font-size: 22px; padding: 20px 0 20px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="sayful-home-v3.html" class="nav-logo">
+        <span class="nav-logo-mark">S</span>
+        <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#" class="nav-signin">Sign in</a></li>
+        <li><a href="#" class="nav-cta">Start free trial</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-inner center">
+        <div class="page-eyebrow">About Sayful</div>
+        <h1 class="page-title">Built for people who <span class="serif-italic">care how they sound.</span></h1>
+        <p class="page-lede">Sayful exists because freelancers deserve AI tools that amplify their voice — not erase it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="story">
+        <p class="lede">Every AI writing tool sounds the same. That generic, slightly stilted, corporate-adjacent prose that clients can smell a mile away.</p>
+
+        <p>We built Sayful because we were tired of rewriting every proposal we "saved time" on. You'd paste in your project notes, hit "generate," and get back a perfectly structured — and perfectly forgettable — document that sounded nothing like you.</p>
+
+        <p>The problem isn't the AI. It's that every tool optimizes for <em>correct</em> instead of <em>you</em>. They strip out your contractions. Smooth over your turn of phrase. Replace "Hey Sarah — been thinking about that" with "Dear Ms. Chen, I have carefully considered..."</p>
+
+        <p class="pullquote">Your voice is the reason clients hire you. It shouldn't disappear the moment you open a proposal editor.</p>
+
+        <p>So we built something different. A tool that studies how <em>you</em> actually write — the rhythms, the word choices, the asides, the dashes — and uses that to generate proposals in your voice. Not an approximation. Not "casual" or "friendly." <span class="serif-italic">You.</span></p>
+
+        <p>Sayful isn't trying to replace the thinking part of your work. It's trying to skip the blank-page part and get you to "good enough to edit" in about 15 seconds, so you can spend your time on the work clients actually hire you for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Our values</div>
+        <h2 class="section-title">Three things we <span class="serif-italic">actually believe.</span></h2>
+      </div>
+
+      <div class="values">
+        <div class="value-card">
+          <div class="value-number">01</div>
+          <h3>Voice is <span class="serif-italic">personal.</span></h3>
+          <p>AI should amplify the person, not replace them. Your writing is craft, not a thing to be automated away.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-number">02</div>
+          <h3>Focus over <span class="serif-italic">features.</span></h3>
+          <p>We do one thing well — proposals. We don't do invoicing, CRM, project management, or "all-in-one" suites. On purpose.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-number">03</div>
+          <h3>Fair by <span class="serif-italic">default.</span></h3>
+          <p>Flat pricing. Simple terms. No per-seat surcharges. No "contact sales" tier. We respect your time and your wallet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">What we are vs what we're not</div>
+        <h2 class="section-title">Clear about the <span class="serif-italic">boundaries.</span></h2>
+      </div>
+
+      <div class="two-col">
+        <div class="two-col-card positive">
+          <div class="two-col-label">✦ What Sayful is</div>
+          <ul class="two-col-list">
+            <li><span class="mark">✓</span> An AI proposal tool that learns your voice</li>
+            <li><span class="mark">✓</span> Built for freelancers and small agencies (1–5 people)</li>
+            <li><span class="mark">✓</span> Opinionated — we make product decisions, not committees</li>
+            <li><span class="mark">✓</span> Priced fairly, flat, with no per-seat surcharges</li>
+            <li><span class="mark">✓</span> Private — your writing samples stay yours</li>
+          </ul>
+        </div>
+        <div class="two-col-card negative">
+          <div class="two-col-label">✗ What Sayful is NOT</div>
+          <ul class="two-col-list">
+            <li><span class="mark">✗</span> A CRM or sales pipeline tool</li>
+            <li><span class="mark">✗</span> An invoicing or billing platform</li>
+            <li><span class="mark">✗</span> A project management suite</li>
+            <li><span class="mark">✗</span> Enterprise software with "contact sales" pricing</li>
+            <li><span class="mark">✗</span> A blank-page text editor with AI bolted on</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">The team</div>
+        <h2 class="section-title">Still small. <span class="serif-italic">On purpose.</span></h2>
+      </div>
+
+      <div class="team-intro">
+        <p style="font-size: 17px; line-height: 1.6; color: var(--slate);">
+          Sayful is built by a small team that used to send proposals for a living. We're not trying to be the next unicorn. We're trying to make a genuinely useful tool for people like us.
+        </p>
+      </div>
+
+      <div class="founder-card">
+        <div class="founder-photo">S</div>
+        <div class="founder-content">
+          <h3>Sayful Founder</h3>
+          <div class="founder-role">Founder & builder</div>
+          <p>"I spent years sending proposals. I tried every tool in the market. None of them sounded like me. So I built the one I wished existed. If you've ever stared at a 'Dear valued client' template and thought 'this isn't how I talk' — Sayful is for you."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-label">Join us</div>
+        <h2 class="cta-headline">Help us build the tool <span class="serif-italic">we all wish existed.</span></h2>
+        <p class="cta-sub">Try Sayful free for 14 days. Feedback actually reaches the person who built it.</p>
+        <div class="cta-actions">
+          <a href="#" class="cta-btn-primary">
+            Start free trial
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="contact.html" class="cta-btn-secondary">Say hi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="sayful-home-v3.html" class="nav-logo">
+          <span class="nav-logo-mark">S</span>
+          <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+        </a>
+        <p>The AI proposal tool that actually sounds like you. Built for freelancers, consultants, and small agencies who refuse to sound like every other AI tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Sayful. Made for people who care how they sound.</div>
+      <div>sayful.ai</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+</script>
+
+</body>
+</html>

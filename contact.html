@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Sayful. Say hi.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.contact-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px;
+  max-width: 1000px; margin: 0 auto;
+}
+
+.contact-form-card {
+  background: white; border: 1px solid var(--line-soft);
+  border-radius: 16px; padding: 40px;
+}
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block; font-size: 13px; font-weight: 500;
+  color: var(--ink); margin-bottom: 8px; letter-spacing: -0.01em;
+}
+.form-input, .form-textarea, .form-select {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: 8px; background: white; font-size: 15px;
+  font-family: inherit; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  outline: none; border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-light);
+}
+.form-textarea { resize: vertical; min-height: 140px; line-height: 1.55; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-submit {
+  width: 100%; padding: 14px 24px; background: var(--ink); color: white;
+  border: none; border-radius: 10px; font-size: 15px; font-weight: 500;
+  font-family: inherit; cursor: pointer; transition: background 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.form-submit:hover { background: var(--purple); transform: translateY(-1px); }
+.form-fine {
+  font-size: 12px; color: var(--mute); margin-top: 14px; text-align: center;
+}
+
+/* Contact info side */
+.contact-info-title {
+  font-size: 28px; font-weight: 500; line-height: 1.15;
+  letter-spacing: -0.02em; margin-bottom: 14px;
+}
+.contact-info-title .serif-italic { color: var(--purple); }
+.contact-info-lede {
+  font-size: 16px; line-height: 1.6; color: var(--slate);
+  margin-bottom: 32px;
+}
+
+.contact-channels { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.contact-channel {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 18px; background: white; border: 1px solid var(--line-soft);
+  border-radius: 12px; transition: border-color 0.2s, transform 0.2s;
+}
+.contact-channel:hover { border-color: var(--purple); transform: translateY(-2px); }
+.channel-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--purple-light); color: var(--purple);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.channel-content h4 {
+  font-size: 15px; font-weight: 500; margin-bottom: 2px;
+  letter-spacing: -0.01em;
+}
+.channel-content p { font-size: 13px; color: var(--slate); margin-bottom: 6px; line-height: 1.5; }
+.channel-content a { font-size: 13px; color: var(--purple); font-weight: 500; }
+.channel-content a:hover { border-bottom: 1px solid var(--purple); }
+
+.response-time {
+  background: var(--purple-light); border-radius: 12px;
+  padding: 20px; display: flex; gap: 12px; align-items: center;
+}
+.response-time .icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: white; color: var(--purple);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.response-time .text { font-size: 13px; color: var(--purple-deep); line-height: 1.5; }
+.response-time .text strong { font-weight: 500; display: block; margin-bottom: 2px; }
+
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-form-card { padding: 28px 24px; }
+}
+@media (max-width: 720px) {
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .form-row .form-group { margin-bottom: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="sayful-home-v3.html" class="nav-logo">
+        <span class="nav-logo-mark">S</span>
+        <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="#" class="nav-signin">Sign in</a></li>
+        <li><a href="#" class="nav-cta">Start free trial</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-inner center">
+        <div class="page-eyebrow">Contact</div>
+        <h1 class="page-title">Say <span class="serif-italic">hi.</span></h1>
+        <p class="page-lede">Real people reply to every message — usually within a few hours. No ticket queues, no "please allow 3–5 business days."</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-form-card">
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Your name</label>
+                <input class="form-input" type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-input" type="email" id="email" name="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="topic">What's this about?</label>
+              <select class="form-select" id="topic" name="topic">
+                <option>I have a question about Sayful</option>
+                <option>I'm having a problem / need support</option>
+                <option>I want to give feedback or a feature idea</option>
+                <option>Billing or account question</option>
+                <option>Partnership or press inquiry</option>
+                <option>Something else</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">
+              Send message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+            <p class="form-fine">We read every message. No auto-responses.</p>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <h2 class="contact-info-title">A real person will <span class="serif-italic">get back to you.</span></h2>
+          <p class="contact-info-lede">We're a small team, which means every question reaches a human who actually works on the product.</p>
+
+          <div class="contact-channels">
+            <a href="mailto:hi@sayful.ai" class="contact-channel">
+              <div class="channel-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6"/></svg>
+              </div>
+              <div class="channel-content">
+                <h4>Email</h4>
+                <p>For support, questions, or anything else.</p>
+                <a>hi@sayful.ai →</a>
+              </div>
+            </a>
+
+            <a href="#" class="contact-channel">
+              <div class="channel-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              </div>
+              <div class="channel-content">
+                <h4>Twitter / X</h4>
+                <p>DMs are open. Public tweets welcome.</p>
+                <a>@sayful →</a>
+              </div>
+            </a>
+
+            <a href="#" class="contact-channel">
+              <div class="channel-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <div class="channel-content">
+                <h4>Live chat</h4>
+                <p>Available during US business hours.</p>
+                <a>Open chat →</a>
+              </div>
+            </a>
+          </div>
+
+          <div class="response-time">
+            <div class="icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline stroke-linecap="round" stroke-linejoin="round" points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="text">
+              <strong>Average response time: 4 hours</strong>
+              Usually much faster during business hours. Always from a real human.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-label">Skip the form</div>
+        <h2 class="cta-headline">Or just try it <span class="serif-italic">for yourself.</span></h2>
+        <p class="cta-sub">The best way to see if Sayful is for you is to spend 10 minutes with it. Free trial, no card required.</p>
+        <div class="cta-actions">
+          <a href="#" class="cta-btn-primary">
+            Start free trial
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="how-it-works.html" class="cta-btn-secondary">See how it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="sayful-home-v3.html" class="nav-logo">
+          <span class="nav-logo-mark">S</span>
+          <span class="nav-logo-text">say<span class="italic">ful.</span></span>
+        </a>
+        <p>The AI proposal tool that actually sounds like you. Built for freelancers, consultants, and small agencies who refuse to sound like every other AI tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Sayful. Made for people who care how they sound.</div>
+      <div>sayful.ai</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.innerHTML = 'Message sent ✓';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => {
+      e.target.reset();
+      btn.innerHTML = 'Send message <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+      btn.style.background = '';
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
